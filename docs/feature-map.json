@@ -1,0 +1,427 @@
+{
+  "project": "ai4s",
+  "branch": "main",
+  "updated": "2026-12-01",
+  "features": [
+    {
+      "id": "AI4S-01",
+      "name": "用同一个 API 调多个模型",
+      "aliases": [
+        "统一出口",
+        "OpenAI 兼容"
+      ],
+      "types": [
+        "cli",
+        "other"
+      ],
+      "entry": "OpenAI 兼容客户端 → 网关 /v1/models 与 /v1/chat/completions",
+      "expected": "在获准的项目和 Key 下列模型并收到选定模型的应答；请求可在控制台找到。",
+      "verify": "在隔离网关接假上游，按 deploy/README.md 的冒烟入口列模型并调用两种模型；用请求 ID 核对对应渠道和结果。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "deploy/agentgateway/config.yaml",
+        "deploy/docker-compose.yml"
+      ],
+      "tests": [
+        "deploy/scripts/smoke-test.sh"
+      ]
+    },
+    {
+      "id": "AI4S-02",
+      "name": "调用带版本号的 K3 模型",
+      "aliases": [],
+      "types": [
+        "cli"
+      ],
+      "entry": "OpenAI 兼容客户端指定 K3 系列，或由 auto 路由到 K3",
+      "expected": "网关向 K3 上游发送兼容的温度值；其他模型保留客户端的值。",
+      "verify": "用模拟上游对照直接选 K3、auto 选到 K3、非 K3 三笔合成请求的模型与温度字段。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/ai4s/commit/eb01e3e8d6d6e9684e0b87eeb9cb1c37d641c6e4"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/ai4s/commit/eb01e3e8d6d6e9684e0b87eeb9cb1c37d641c6e4": "2026-11-28"
+      },
+      "sources": [
+        "deploy/agentgateway/config.yaml"
+      ],
+      "tests": []
+    },
+    {
+      "id": "AI4S-03",
+      "name": "让网关拦截或脱敏敏感内容",
+      "aliases": [
+        "内容防护",
+        "DLP"
+      ],
+      "types": [
+        "data",
+        "other"
+      ],
+      "entry": "使用已启用内容防护的网关 API",
+      "expected": "检测到合成敏感内容时按规则返回阻断或送出脱敏内容；语义观察按配置留下判定。",
+      "verify": "用隔离环境、合成词表和假上游验证仅观察、脱敏和阻断三种情况，核对上游实际收到的内容和审计记录。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "deploy/agentgateway/config.yaml",
+        "shim/app.py",
+        "shim/edm_lib.py"
+      ],
+      "tests": [
+        "shim/tests/test_block_observe.py",
+        "shim/tests/test_detection_surface.py",
+        "shim/tests/test_rules_layer.py"
+      ]
+    },
+    {
+      "id": "AI4S-04",
+      "name": "在控制台调整脱敏规则和阈值",
+      "aliases": [],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "管理控制台侧栏 → 脱敏规则（/prompt-protection-rules）",
+      "expected": "能查看并保存各层配置，刷新后读回；输入不合法时提示对应字段。",
+      "verify": "用隔离管理员打开规则页，改一项临时配置后刷新；检查非法值、普通账号的访问限制和恢复。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/ai4s/pages/rules/Ai4sRulesPage.tsx",
+        "shim/admin_api.py"
+      ],
+      "tests": [
+        "web/src/ai4s/pages/rules/layer-toggle.test.mjs",
+        "web/src/ai4s/pages/rules/panels/settingsValidation.test.mjs",
+        "shim/tests/test_admin_api.py"
+      ]
+    },
+    {
+      "id": "AI4S-05",
+      "name": "让 auto 选模型并调整分档",
+      "aliases": [
+        "智能路由"
+      ],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "请求使用 model=auto；管理控制台 → 智能路由（/smart-routing）",
+      "expected": "按配置将请求分档映射至模型；同一会话按配置继承档位或升档，能在日志核对选路。",
+      "verify": "在隔离配置中用两个假模型分别提交简单和复杂的请求，再跟进同一会话，核对选中模型、档位和配置读回。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/ai4s/pages/smart-routing/Ai4sSmartRoutingPage.tsx",
+        "shim/app.py"
+      ],
+      "tests": [
+        "shim/tests/test_router.py",
+        "shim/tests/test_classify.py",
+        "web/src/ai4s/pages/smart-routing/validation.test.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-06",
+      "name": "用飞书登录企业控制台",
+      "aliases": [
+        "SSO"
+      ],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "Web 登录页 → 飞书 OAuth",
+      "expected": "获准用户可进入控制台，首次登录加入默认项目，按角色显示入口。",
+      "verify": "用隔离身份提供方和普通测试账号走首次及再次登录，核对项目成员、允许的菜单、深链和退出结果。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/routes/oauth/oidc/idp-callback.tsx",
+        "web/src/features/auth/sign-in/index.tsx",
+        "web/src/sidebar.ts"
+      ],
+      "tests": [
+        "web/src/features/auth/data/session-cleanup.test.mjs",
+        "web/src/config/route-permission.test.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-07",
+      "name": "申请或提档 API Key 并查用量",
+      "aliases": [
+        "员工 Key",
+        "提档"
+      ],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "控制台侧栏 → 我的 Key（/project/my-keys）；飞书审批",
+      "expected": "用户能看自己的 Key、额度和使用量；审批通过后 Key 或新档位可读回。",
+      "verify": "在隔离审批与上游替身中核对申请、审批、交付、提档和额度使用；用两个测试账号确认只读回各自记录。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/ai4s/pages/my-keys/Ai4sMyKeysPage.tsx",
+        "shim/self_api.py",
+        "shim/key_requests.py"
+      ],
+      "tests": [
+        "shim/tests/test_self_api.py",
+        "shim/tests/test_key_requests.py",
+        "web/src/ai4s/pages/my-keys/key-usage.test.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-08",
+      "name": "管理项目成员、角色和 Key",
+      "aliases": [],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "管理控制台 → 项目、人员与访问管理；项目 → API Keys",
+      "expected": "管理员能给成员分配项目角色，设置 Key 档位或停用；列表和成员视图反映结果。",
+      "verify": "在测试项目分别用管理员和普通成员修改与读回角色及 Key 状态，检查菜单与实际操作权限。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/routes/_authenticated/projects/index.tsx",
+        "web/src/routes/_authenticated/users/index.tsx",
+        "web/src/routes/_authenticated/project/api-keys/index.tsx"
+      ],
+      "tests": [
+        "web/src/features/apikeys/data/apikeys-query.test.mjs",
+        "web/src/features/projects/data/projects-schema.test.mjs",
+        "shim/tests/test_graphql_authz.py"
+      ]
+    },
+    {
+      "id": "AI4S-09",
+      "name": "查看请求详情和用量统计",
+      "aliases": [],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "控制台 → 仪表盘；项目 → 可观测（/project/requests）与用量页签",
+      "expected": "能查请求、模型、渠道和用量；时间、项目或渠道筛选后列表和图表跟着更新。",
+      "verify": "用合成请求记录切项目、渠道和时段，再打开一笔请求详情，比对模型、耗时和计量。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/routes/_authenticated/index.tsx",
+        "web/src/routes/_authenticated/project/requests/index.tsx",
+        "web/src/features/analytics"
+      ],
+      "tests": [
+        "web/src/ai4s/compat/analytics-filter-bar.test.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-10",
+      "name": "配置模型渠道并检查健康",
+      "aliases": [],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "控制台 → 渠道与模型（/channels）",
+      "expected": "能查看可用渠道、启停状态和模型映射；测试结果或健康读数可追到对应渠道。",
+      "verify": "在隔离项目以假上游配置两个渠道，制造一次可控失败，核对模型映射、测试记录和渠道健康值。",
+      "status": "deployed",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [],
+      "sources": [
+        "web/src/routes/_authenticated/channels/index.tsx",
+        "web/src/routes/_authenticated/models/index.tsx",
+        "shim/alert_poller.py"
+      ],
+      "tests": [
+        "web/src/features/channels/data/channel-config.test.mjs",
+        "shim/tests/test_alert_poller.py"
+      ]
+    },
+    {
+      "id": "AI4S-11",
+      "name": "在 DSH 卡片看调用、Token 和异常渠道",
+      "aliases": [],
+      "types": [
+        "frontend",
+        "data"
+      ],
+      "entry": "DSH 看板 → AI4S 调用统计",
+      "expected": "v4.2 卡按今日、本周及本月显示次数、失败率和 Token；异常渠道进入待处理，卡面批注显示对应成功率。",
+      "verify": "按插件 README 给 dsh-dev 候选加载虚构快照，核对三个时段、运营数据分母、4×6 失败率标签、卡面批注及过期状态。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/ai4s/issues/149",
+        "https://github.com/szsip239/ai4s/issues/153",
+        "https://github.com/szsip239/ai4s/pull/154",
+        "https://github.com/szsip239/ai4s/commit/a6e71a978ed1f6a18d93149446448f6c3e5933cd",
+        "https://github.com/szsip239/ai4s/commit/ba52b68d73c64b1543f548f4222aa4773779ed6f"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/ai4s/commit/a6e71a978ed1f6a18d93149446448f6c3e5933cd": "2026-11-23",
+        "https://github.com/szsip239/ai4s/commit/ba52b68d73c64b1543f548f4222aa4773779ed6f": "2026-11-23"
+      },
+      "sources": [
+        "packages/dsh-widget/src/snapshot.js",
+        "packages/dsh-widget/src/delivery.js",
+        "packages/dsh-widget/widget/assets/view.js",
+        "packages/dsh-widget/widget/assets/card.css"
+      ],
+      "tests": [
+        "packages/dsh-widget/test/card.test.mjs",
+        "packages/dsh-widget/test/plugin.test.mjs",
+        "packages/dsh-widget/test-ui/card-layout.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-12",
+      "name": "从 DSH 卡片打开 AI4S Web",
+      "aliases": [],
+      "types": [
+        "frontend"
+      ],
+      "entry": "DSH AI4S 调用统计卡片 → 悬停右上角 ↗",
+      "expected": "Host 打开已配置的 AI4S 应用页，登录后可进入控制台。",
+      "verify": "从隔离 DSH 冷启动，点击卡片并观察首次嵌入、登录和渠道页；分别在官方应用与已配置 Web 宿主核对。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/ai4s/issues/151",
+        "https://github.com/szsip239/ai4s/pull/152",
+        "https://github.com/szsip239/ai4s/pull/154"
+      ],
+      "bug_dates": {
+        "https://github.com/szsip239/ai4s/issues/151": "2026-11-21"
+      },
+      "sources": [
+        "packages/dsh-widget/src/client.js",
+        "packages/dsh-widget/widget/manifest.json"
+      ],
+      "tests": [
+        "packages/dsh-widget/test/plugin.test.mjs",
+        "packages/dsh-widget/test-ui/card-layout.mjs"
+      ]
+    },
+    {
+      "id": "AI4S-13",
+      "name": "原位升级 AI4S 看板卡片",
+      "aliases": [],
+      "types": [
+        "deploy",
+        "frontend"
+      ],
+      "entry": "Mosaic Host 已有 0.2.0 卡片 → 按插件 README 升级到 0.3.0",
+      "expected": "原卡尺寸、位置和读取绑定保留，升级后刷新到新版统计。",
+      "verify": "在隔离 dsh-dev profile 导入旧版本的虚构卡片与绑定，按说明升级候选包，读回实例 ID、几何、绑定和首刷数据。",
+      "status": "merged",
+      "verification": {
+        "state": "待验",
+        "commit": null,
+        "evidence": null,
+        "by": null,
+        "date": null
+      },
+      "refs": [
+        "https://github.com/szsip239/ai4s/issues/153",
+        "https://github.com/szsip239/ai4s/pull/154"
+      ],
+      "sources": [
+        "packages/dsh-widget/src/index.js",
+        "packages/dsh-widget/README.md"
+      ],
+      "tests": [
+        "packages/dsh-widget/test/plugin.test.mjs"
+      ]
+    }
+  ]
+}

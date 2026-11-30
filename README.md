@@ -44,6 +44,8 @@
 - **可观测与告警**：请求追踪；judge/PG/rules/router 判定持久化观测出口；巡检线程 30s（探活、额度、审批同步）+ 飞书群机器人告警与审批卡片。
 - **控制台**：仪表盘、Key 管理、脱敏规则配置中心、智能路由管理、日志；PWA 支持 Android 安装与移动端布局。
 
+功能地图：[docs/feature-map.json](docs/feature-map.json)
+
 ## 组件与版本
 
 版本 pin 定，升级走评审（ADR-0005）。
