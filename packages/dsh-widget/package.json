@@ -14,6 +14,7 @@
   "dsh": { "client": { "inject": ["@mosaic/dsh-host"], "platform": "web" } },
   "peerDependencies": { "@mosaic/dsh-host": "^0.1.31" },
   "scripts": {
+    "prepack": "node check-dsh-cohort.mjs",
     "test": "node --test",
     "test:layout": "{ node -p '\"const packageRoot = \" + JSON.stringify(process.cwd())'; cat test-ui/card-layout.mjs; } | ego-browser nodejs"
   }

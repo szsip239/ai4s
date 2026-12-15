@@ -1,0 +1,338 @@
+{
+  "app": {
+    "version": "0.3.0-rc.2",
+    "arch": "arm64",
+    "semver": "7.8.6",
+    "url": "https://download.deepseek.com/dsh-desk/bin/mac-arm64/stable/deepseek-harness-0.3.0-rc.2-mac-arm64.zip",
+    "sha256": "d774c0f3ca10023d71c5d68071374a72dd675889760251b13b645a27d77da30d",
+    "asarSha256": "680295f6d60ac5a85f253ade83ba17d1b6620a803eca2a96dd7f69c495c81c54",
+    "verifyManifestSha256": "ac285813837a9baf3e75a3211e8c20f2423d7558fb82a4e439d882fabdac1ccb",
+    "pnpm": "11.28.5"
+  },
+  "sdk": {
+    "@deepseek-ai/cordis": {
+      "version": "4.2.0",
+      "exports": [".", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/cordis-plugin-loader": {
+      "version": "1.2.0",
+      "exports": [".", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-agent-default-model": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-api-session-controller": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./client/directories", "./locale/*.json", "./package.json", "./remote", "./remote-events", "./src/*", "./typert", "./types"]
+    },
+    "@deepseek-ai/dsh-api-workspace-controller": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./default-workspace", "./locale/*.json", "./package.json", "./remote", "./src/*", "./typert", "./types"]
+    },
+    "@deepseek-ai/dsh-app-boot": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./package.json", "./src/*", "./worker/profile-resolution-bootstrap"]
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-shortcuts": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./protocol", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-chat": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./assets/*", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-conversation": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-layout": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-primitives": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./assets/*", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-renderer": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-session": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-session-panel": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-slots": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-theme": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./brand-font.css", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-client-ui-workspace": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./client", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-commands": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./builtin", "./locale/*.json", "./package.json", "./remote", "./src/*", "./typert", "./types"]
+    },
+    "@deepseek-ai/dsh-credentials": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./package.json", "./src/*", "./types"]
+    },
+    "@deepseek-ai/dsh-cua": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./api", "./assets/*", "./bridge", "./client", "./config", "./guidance", "./locale/*.json", "./native-build", "./native-client", "./native-schema", "./package.json", "./protocol", "./remote", "./runtime-group", "./src/*", "./typert", "./types"]
+    },
+    "@deepseek-ai/dsh-cua-mcp": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./cordis.patch.yml", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-desktop-host": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./types"]
+    },
+    "@deepseek-ai/dsh-home-paths": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-host-webserver": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-llm": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./assistant-stream", "./locale/*.json", "./message", "./package.json", "./remote", "./src/*", "./typert", "./types"]
+    },
+    "@deepseek-ai/dsh-storage": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-storage-domain": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-subprocess": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./control", "./package.json", "./src/*"]
+    },
+    "@deepseek-ai/dsh-subprocess-local": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./output", "./package.json", "./runner", "./src/*"]
+    },
+    "@deepseek-ai/dsh-tools": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./locale/*.json", "./package.json", "./pipeline", "./src/*"]
+    },
+    "@deepseek-ai/dsh-web-app": {
+      "version": "0.3.0-rc.2",
+      "exports": [".", "./cordis.patch.yml", "./cua.patch.yml", "./locale/*.json", "./package.json", "./presets/*.patch.yml", "./src/*", "./startup", "./startup/locale/*.json"]
+    },
+    "@deepseek-ai/schemastery": {
+      "version": "3.20.0",
+      "exports": [".", "./package.json", "./src/*"]
+    }
+  },
+  "sqlite": {
+    "name": "@deepseek-ai/dsh-storage-sqlite",
+    "version": "0.3.0-rc.2",
+    "archive": "deepseek-ai-dsh-storage-sqlite-0.3.0-rc.2.tgz",
+    "url": "https://registry.npmjs.org/@deepseek-ai/dsh-storage-sqlite/-/dsh-storage-sqlite-0.3.0-rc.2.tgz",
+    "sha256": "0c67784bf23f0322079ad7479a3256ac979ea426b329c2280d4ebb2f8253a785",
+    "manifestSha256": "856e64f63041eb82fa5d42d8f6c1cfc4252c0decead8083642c89db97a812d98"
+  },
+  "publicDependencies": {
+    "cosmokitHost": {
+      "name": "@deepseek-ai/cosmokit",
+      "version": "1.9.0",
+      "integrity": "sha512-5O1S53mZiJyZYcvxxD0Qv1EY7qFPSxbGyD8CbVK6gw7W9FvcXZj2YIX1ZkOqyQQ3Xt2rFkZDHJv0+V3Zmmp8CA==",
+      "overrideParent": "schemasteryHost"
+    },
+    "cosmokitSqlite": {
+      "name": "@deepseek-ai/cosmokit",
+      "version": "1.10.0",
+      "integrity": "sha512-VsMEVAWWunVrksLYkVQAsfi/HXRswXaxzW3uP2ChLbTE6KWWXC9TbLYab3mYH2Mjrt10eIpN/+8HjhK22FQ8EQ==",
+      "overrideParent": "schemasterySqlite"
+    },
+    "schemasteryHost": {
+      "name": "@deepseek-ai/schemastery",
+      "version": "3.19.0",
+      "integrity": "sha512-bDXoYQa7ghAhmdYD5VPlzKxEzJV/aKkz5l4V5h1u06z8GAPN1ROewSjvR9WiXhpa52E9fng8lpH5QdCRIQgnyQ=="
+    },
+    "schemasterySqlite": {
+      "name": "@deepseek-ai/schemastery",
+      "version": "3.20.0",
+      "integrity": "sha512-5jjK2uORfj3SK+mcoK+4gBCIDxuoL1mI3BQ5IDoAgRBQE98Znuxg6CBsyJAebuQY5iVbRfACFzggUg7qVW9B+Q==",
+      "overrideParent": "sqlite"
+    },
+    "standardSchema": {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "integrity": "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==",
+      "overrideParent": "*"
+    },
+    "zod": {
+      "name": "zod",
+      "version": "4.4.3",
+      "integrity": "sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ=="
+    }
+  },
+  "qualifiedReplayHost": {
+    "version": "0.1.47",
+    "archive": "mosaic-dsh-host-0.1.47-sha256-65f1a029.tgz",
+    "sha256": "65f1a029c251cb810ec01bd889b31256567c3c02805967b9110b0c5aac9c9164",
+    "manifestSha256": "cc2a41d197dbf7abb2c75a41c70489db1eda76414924343d0047249445da9e60"
+  },
+  "replayInputs": {
+    "@mosaic/dsh-host": {
+      "version": "0.1.47",
+      "archive": "mosaic-dsh-host-0.1.47-sha256-fe0a7274.tgz",
+      "sha256": "fe0a7274735ed0e062e87f66d3da11a5c7ad78c1497a1071547b8482864e09cf",
+      "manifestSha256": "a4c98879041a6c61a37bd41d5a65bb55b799b79b2d8d95926fab7f3c80cd08d3"
+    },
+    "@mosaic/dsh-architecture-board": {
+      "version": "0.1.6",
+      "archive": "mosaic-dsh-architecture-board-0.1.6-sha256-0a2fa653.tgz",
+      "sha256": "0a2fa65363872148fb4b8158d3bfc1a11a05e22d0b04e79adc80356b44d2d36d",
+      "manifestSha256": "9f49b34a04bcdfada39cfe5c504e4702ef3763a4d8e81c35d631e6cfeb24b98d",
+      "hostPeer": "^0.1.0"
+    },
+    "@mosaic/dsh-board-assistant": {
+      "version": "0.1.2",
+      "archive": "mosaic-dsh-board-assistant-0.1.2-sha256-63c803aa.tgz",
+      "sha256": "63c803aa06a3dac63e1651bb1f622a7e6eebd0b71b2878f0ac2803525de93f80",
+      "manifestSha256": "3a6c2bf63da2d7e8874cc50f75e8332f12e9a3201a4e42ccdeeea108345fb397",
+      "hostPeer": "^0.1.0"
+    },
+    "@mosaic/dsh-native-probe": {
+      "version": "0.1.3",
+      "archive": "mosaic-dsh-native-probe-0.1.3.tgz",
+      "sha256": "8b867447628ef3e606be12da3939f4bcbec68d3c99b3889a316cb183eab8a64f",
+      "manifestSha256": "43cf924efa46d5e0283a7821ab6a39b158b0e561eff3577d55e7008f5b07c537",
+      "hostPeer": "^0.1.4"
+    }
+  },
+  "syntheticPreflight": {
+    "packageVersion": "0.0.1",
+    "optionalSdk": {
+      "name": "@deepseek-ai/dsh-tools",
+      "profileVersion": "0.3.0-rc.1"
+    },
+    "unverifiedSdk": {
+      "name": "@deepseek-ai/dsh-host-webserver",
+      "profileVersion": "0.3.0-rc.3"
+    },
+    "absentSdk": {
+      "name": "@deepseek-ai/cohort-absent-sdk",
+      "range": "^1.0.0"
+    }
+  },
+  "historicalReplay": {
+    "additionalArchives": {
+      "@agent-roles/dsh-owner-next": {
+        "archive": "agent-roles-dsh-owner-next-0.3.4-sha256-bf18d25d.tgz",
+        "sha256": "bf18d25d66095505c282dfe59fcc253844e62cdea7c4cb31c22609d5b41913a7"
+      },
+      "@ai4s/dsh-widget": {
+        "archive": "ai4s-dsh-widget-0.3.0.tgz",
+        "sha256": "189fd19e9d02178f89c5b856c93800e4577b4e996d95d6e8fe19d93bcfc01483"
+      },
+      "@aipassport/dsh-native-voice": {
+        "archive": "aipassport-dsh-native-voice-0.1.1-sha256-38936d4f.tgz",
+        "sha256": "38936d4fe77b12bbc08ab9a5a875e8165146519aaab2e1ab26ee1d0fff032410"
+      },
+      "@ideaflow/dsh-widget": {
+        "archive": "ideaflow-dsh-widget-0.1.8-sha256-0be58227.tgz",
+        "sha256": "0be582273da625cfb61bd02181240174627fb208eeca516a2d1e12956c49d3c4"
+      },
+      "@mosaic/dsh-personal-widgets": {
+        "archive": "mosaic-dsh-personal-widgets-0.1.1.tgz",
+        "sha256": "b66b7a39002c83fe70e73c99a608a4950ce1a501d3cec0d07adcd959f485b59c"
+      },
+      "@opsboard/runtime": {
+        "archive": "opsboard-runtime-0.1.35-sha256-1fcf45bc.tgz",
+        "sha256": "1fcf45bc30b5b418d5c3c679470c2e2c31a78f9884852cacf11b7f2bf9b9cebb"
+      },
+      "@orca-a-mole/dsh-app": {
+        "archive": "orca-a-mole-dsh-app-0.3.2-sha256-b625de93.tgz",
+        "sha256": "b625de939a4ea86622ee5af4141f8491ec540231bf1bfbbe604e9a91528e0cc9"
+      },
+      "@qrbridge/dsh-qrbridge": {
+        "archive": "qrbridge-dsh-qrbridge-0.1.51.tgz",
+        "sha256": "65c22ccad00f53e69f40fbfce7eece100bd69e60cc325977ecfc1c3df0ceec14"
+      },
+      "@sidesoul/mosaic-page": {
+        "archive": "sidesoul-mosaic-page-0.2.15-sha256-0dad4118.tgz",
+        "sha256": "0dad4118b4962683de014252e45722604ffa4c7a2be65331bfd6b928f82936c5"
+      },
+      "@smssync/dsh-smssync": {
+        "archive": "smssync-dsh-smssync-0.1.4-sha256-9fb135fc.tgz",
+        "sha256": "9fb135fc105bf9e2cf4e3adb2cf1af5fb5f3291251de4d05d98ee0a8ff51972a"
+      },
+      "@soulforge/dsh-app": {
+        "archive": "soulforge-dsh-app-0.4.2-sha256-c9ffa41d.tgz",
+        "sha256": "c9ffa41d5afac9a971bca98d7a9baeaa4204ae9d0654e63974edfde4758a1457"
+      },
+      "@soulpost/opc-world": {
+        "archive": "soulpost-opc-world-1.1.3-sha256-23892cc5.tgz",
+        "sha256": "23892cc5d89bc7596a48aef16f2741291351dc022d2432c8991cb20765e2f86a"
+      },
+      "@wechat/galaxy-dsh": {
+        "archive": "wechat-galaxy-dsh-0.1.14-sha256-c975377e.tgz",
+        "sha256": "c975377e95ac1c3c0b79acd18eb1bc648be529e5384fecb17cd9bf8950af286a"
+      },
+      "@wechat/inbox-dsh": {
+        "archive": "wechat-inbox-dsh-0.1.17.tgz",
+        "sha256": "6ab16898ce819343d64d13a8477e5318b72d525040a21105cb227fe59afd48e7"
+      },
+      "@whatsnew/dsh-agi-daily": {
+        "archive": "whatsnew-dsh-agi-daily-0.1.6-sha256-cd174c45.tgz",
+        "sha256": "cd174c45e9e408a89a7054f9d978e088bbe42a7dd99a3acbe016774f0b8d33cc"
+      },
+      "@work-assistant/mosaic-page": {
+        "archive": "work-assistant-mosaic-page-0.1.26.tgz",
+        "sha256": "e052195f97c48d2e976193ae0286853d1cb8dac5832af97121127cdb6de2de58"
+      },
+      "dsh-pet": {
+        "archive": "dsh-pet-0.4.9-dsh.4-sha256-339823bc.tgz",
+        "sha256": "339823bce308838a3e47a593ea1f652f167fced33df6b875d37305233af50e8f"
+      },
+      "@mosaic/dsh-native-probe": {
+        "archive": "mosaic-dsh-native-probe-0.1.4.tgz",
+        "sha256": "c70e2ea1d1b085140914130cb69a411dd218e93450548fe48b970a5bb684afdf"
+      }
+    },
+    "loaderRejected": [
+      "@agent-roles/dsh-owner-next",
+      "@opsboard/runtime",
+      "@orca-a-mole/dsh-app",
+      "@sidesoul/mosaic-page",
+      "dsh-pet"
+    ],
+    "addOnlyRejected": [
+      "@aipassport/dsh-native-voice",
+      "@mosaic/dsh-architecture-board",
+      "@mosaic/dsh-board-assistant",
+      "@mosaic/dsh-host",
+      "@mosaic/dsh-native-probe",
+      "@smssync/dsh-smssync",
+      "@soulforge/dsh-app",
+      "@wechat/galaxy-dsh",
+      "@work-assistant/mosaic-page"
+    ]
+  }
+}

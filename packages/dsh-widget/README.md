@@ -32,6 +32,12 @@ npm pack ./packages/dsh-widget --pack-destination .
 dsh-dev plugin --profile "$profile" add ./ai4s-dsh-widget-0.3.0.tgz
 ```
 
+常规 `npm pack`（含现有 Actions）会从 `dsh-cohort.json` 读取 OpenKanban #374 认证的 Host 版本。
+这个文件是 OpenKanban 提交 `fe74d9a5c2905fae638536ecd5b9cc0c5a749cf3` 下
+`scripts/host-release/dsh-0.3.0-rc.2.json` 的原始副本，供无法读取另一私仓的 CI 离线使用。
+统计卡只声明 Host peer，打包时核对同一清单中的 Host 是否符合现有范围。
+下一轮升级时，用 OpenKanban 的新认证清单替换副本，更新校验值和出处，再跑共用安装预检。
+
 布局测试需要本机的 Ego Browser。在已加载 Mosaic Host 的隔离开发 profile 的 `cordis.patch.yml` 中指定 [虚构快照](fixtures/snapshot.json) 的绝对路径。
 
 ```yaml
