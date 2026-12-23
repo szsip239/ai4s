@@ -51,6 +51,12 @@
       "completion": 15.0,
       "cached": 0.3
     },
+    "kimi-k3.2-flash": {
+      "prompt": 0.30,
+      "completion": 1.20,
+      "cached": 0.006,
+      "cache_write": 0.30
+    },
     "deepseek/deepseek-v4.1-flash": {
       "prompt": 0.15,
       "completion": 0.6,
@@ -130,7 +136,8 @@
         "kimi-for-coding": "kimi-k2.7-code",
         "kimi-for-coding-highspeed": "kimi-k2.7-code-highspeed",
         "k3": "kimi-k3",
-        "k3-256k": "kimi-k3"
+        "k3-256k": "kimi-k3",
+        "k3.2-flash": "kimi-k3.2-flash"
       }
     },
     {
